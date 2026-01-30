@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* App-wide base styling */
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Pasupu + Kunkuma + Muggu theme (only colors changed) */
+.app-bg {
+  background:
+    /* Muggu/rangoli dots */
+    radial-gradient(circle at 12px 12px, rgba(255, 255, 255, 0.10) 1.4px, transparent 1.6px),
+    radial-gradient(circle at 36px 36px, rgba(255, 255, 255, 0.07) 1.2px, transparent 1.4px),
+
+    /* Muggu diagonal grid */
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+
+    /* Sacred glow blobs */
+    radial-gradient(1200px 650px at 12% 12%, rgba(255, 214, 102, 0.26), transparent 58%),
+    radial-gradient(900px 520px at 90% 18%, rgba(255, 122, 62, 0.18), transparent 58%),
+    radial-gradient(1000px 650px at 50% 100%, rgba(220, 38, 38, 0.14), transparent 62%),
+
+    /* Main deep festive base */
+    linear-gradient(180deg, #120400 0%, #170700 38%, #120400 100%);
+  background-size: 48px 48px, 48px 48px, 48px 48px, 48px 48px, auto, auto, auto, auto;
+  background-attachment: fixed;
+}
+
+/* Nice scrollbar (works on Chromium/Edge) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 214, 102, 0.08);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 122, 62, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 38, 38, 0.35);
+}
+
+/* Small helper utilities */
+.glass {
+  background: rgba(255, 214, 102, 0.06);
+  border: 1px solid rgba(255, 214, 102, 0.14);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+.soft-ring:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(255, 214, 102, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  border-color: rgba(255, 122, 62, 0.55);
+}
+
+/* ... existing styles ... */
+
+/* Custom scrollbar - Larger for mobile */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 214, 102, 0.10);
+  border-radius: 12px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255, 122, 62, 0.55), rgba(220, 38, 38, 0.55));
+  border-radius: 12px;
+  border: 2px solid transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(255, 122, 62, 0.75), rgba(220, 38, 38, 0.75));
+}
+
+/* Mobile scrollbar */
+@media (max-width: 640px) {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+}
